@@ -47,8 +47,7 @@ socket reports a graph root inside the container's OWN rootless store
 
 - `charly.yml` — the `nested-podman-socket:` candy entity (description, `candy`,
   `volume`, `service`, `plan`) plus its `skill:` entity.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
-- `CHANGELOG/` — per-Calver history.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
 ## Related
