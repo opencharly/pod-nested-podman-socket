@@ -21,7 +21,7 @@ landing in the host store.
 |---|---|
 | Service | `podman-socket` (`podman system service --time=0 unix:///run/user/1000/podman/podman.sock`, `user: "1000"`) |
 | Candy | `layer-container-nesting` |
-| Volume | `runtime-dir` at `/run/user/1000` (named volume, copy-up seeded) |
+| Mount | `runtime-dir` at `/run/user/1000` (`lease: exclusive`; named volume, copy-up seeded) |
 | Env | `XDG_RUNTIME_DIR=/run/user/1000` |
 
 The runtime-dir named volume is load-bearing: `/run` is a fresh root-owned tmpfs
@@ -46,7 +46,7 @@ socket reports a graph root inside the container's OWN rootless store
 ## Layout
 
 - `charly.yml` — the `nested-podman-socket:` candy entity (description, `candy`,
-  `volume`, `service`, `plan`) plus its `skill:` entity.
+  `mount`, `service`, `plan`) plus its `skill:` entity.
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 

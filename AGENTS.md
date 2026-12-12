@@ -8,7 +8,7 @@ root.
 Canonical files:
 
 - `charly.yml` — the `nested-podman-socket:` candy entity (description, `candy`,
-  `volume`, `service`, `plan`) and its `skill:` entity.
+  `mount`, `service`, `plan`) and its `skill:` entity.
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — user overview only; never agent guidance.
 
