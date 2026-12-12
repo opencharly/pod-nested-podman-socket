@@ -26,9 +26,8 @@ nested-podman-socket:
         # --tmpfs rejects uid=/gid= ("unknown mount option \"uid=1000\": invalid mount option"),
         # so a tmpfs at this path can only ever be root-owned. The named volume is the one
         # mechanism that yields a uid-1000-owned runtime dir on a pod venue.
-        volume:
-            - name: runtime-dir
-              path: /run/user/1000
+        mount:
+            runtime-dir: {path: /run/user/1000, lease: exclusive}
         service:
             - name: podman-socket
               exec: /usr/bin/podman system service --time=0 unix:///run/user/1000/podman/podman.sock
